@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Didáctica: La Discriminación</title>
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&family=Verdana:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. CONFIGURACIÓN BÁSICA Y RESET */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Paleta de Colores - Colegio Escolaris */
+            --primary-orange: #db6015;
+            --primary-yellow: #f7be00;
+            --primary-blue: #244b5a;
+            --accent-red: #993921;
+            --bg-light-blue: #f0f8ff;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: #e2e8f0; /* Fondo exterior */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; /* Ocultar barras de desplazamiento para sensación de app */
+        }
+
+        /* 2. CONTENEDOR DE LA PRESENTACIÓN Y NAVEGACIÓN */
+        .presentation-frame {
+            position: relative;
+            width: 1280px;
+            height: 720px;
+            background-color: var(--bg-light-blue);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            display: none; /* Oculto por defecto */
+            width: 100%;
+            height: 100%;
+            padding: 60px 80px; /* Espacio para las flechas */
+            /* La animación se activa al mostrar el elemento */
+            animation: fadeIn 0.5s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--bg-light-blue);
+        }
+
+        /* Clase activa para asegurar estilos flex */
+        .slide-container.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Flechas de Navegación */
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--primary-orange);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-arrow:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-prev { left: 20px; }
+        .nav-next { right: 20px; }
+
+        .slide-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 14px;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        /* 3. TIPOGRAFÍA */
+        h1 {
+            color: var(--primary-orange);
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        h2.slide-title {
+            color: var(--primary-blue);
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            border-bottom: 4px solid var(--primary-yellow);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: var(--primary-orange);
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        p, li {
+            color: var(--primary-blue);
+            font-size: 22px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        strong {
+            color: var(--accent-red);
+        }
+
+        /* 4. DISEÑOS (LAYOUTS) */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Dos Columnas */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            height: 100%;
+        }
+
+        .image-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border: 4px solid var(--white);
+            height: 400px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Ajuste específico para imágenes contenidas */
+        .contain-img img {
+            object-fit: contain;
+        }
+
+        /* Diseño en Mosaico (Tiles) */
+        .tiled-content {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .tile {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-orange);
+            flex: 1;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .tile .icon {
+            font-size: 50px;
+            color: var(--primary-yellow);
+            margin-bottom: 20px;
+        }
+
+        /* Actividades Interactivas */
+        .activity-btn {
+            background-color: var(--white);
+            border: 2px solid var(--primary-blue);
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary-blue);
+            width: 100%;
+        }
+
+        .activity-btn:hover {
+            background-color: #e6f3ff;
+        }
+
+        .feedback-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none; /* Oculto por defecto */
+            font-weight: bold;
+        }
+
+        .feedback-correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback-wrong {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Diseño de Imagen Sangrada (Bleed) */
+        .slide-container.bleed-image-layout {
+            padding: 0;
+            display: none;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0;
+            background-color: var(--white);
+        }
+
+        .slide-container.bleed-image-layout.active {
+            display: grid; 
+            align-items: start;
+        }
+
+        .slide-container.bleed-image-layout > .content-container {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .slide-container.bleed-image-layout > .image-container {
+            height: 100%;
+            width: 100%;
+        }
+
+        .slide-container.bleed-image-layout img.bleed-image-side {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            max-height: 720px;
+        }
+
+        /* Tarjeta de Reflexión */
+        .reflection-card {
+            background-color: var(--white);
+            border-top: 8px solid var(--primary-orange);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="presentation-frame">
+    <!-- Botones de Navegación -->
+    <button class="nav-arrow nav-prev" onclick="changeSlide(-1)" title="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="nav-arrow nav-next" onclick="changeSlide(1)" title="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+
+    <!-- DIAPOSITIVA 1: Portada -->
+    <div class="slide-container active" id="slide1">
+        <div class="two-column">
+            <div>
+                <h3 style="color: var(--primary-blue); text-transform: uppercase; letter-spacing: 2px;">Formación Ciudadana • Lección 4</h3>
+                <h1>La Discriminación</h1>
+                <p style="font-size: 24px;">5° Grado Primaria</p>
+                <div style="width: 100px; height: 5px; background-color: var(--primary-orange); margin: 20px 0;"></div>
+                <p><strong>Colegio Escolaris</strong></p>
+            </div>
+            <div class="image-wrapper contain-img" style="border-radius: 50%; width: 450px; height: 450px; margin: 0 auto; border: 8px solid var(--primary-yellow);">
+                <!-- Imagen Placeholder: Grupo diverso -->
+                <img src="https://placehold.co/500x500/f7be00/ffffff?text=Estudiantes+Felices" alt="Grupo diverso de estudiantes felices">
+            </div>
+        </div>
+        <div class="slide-counter">1 / 12</div>
+    </div>
+
+    <!-- DIAPOSITIVA 2: Objetivos -->
+    <div class="slide-container" id="slide2">
+        <h2 class="slide-title">Objetivos de Aprendizaje</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>Comprender</h3>
+                    <p>Entender qué es la discriminación y por qué daña la convivencia escolar y social.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h3>Identificar</h3>
+                    <p>Reconocer actitudes de exclusión en situaciones cotidianas o en internet.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h3>Actuar</h3>
+                    <p>Practicar la empatía e incluir a todos los compañeros sin importar sus diferencias.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-counter">2 / 12</div>
+    </div>
+
+    <!-- DIAPOSITIVA 3: Activación -->
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title">¿Alguna vez te ha pasado?</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="image-wrapper contain-img">
+                     <!-- Imagen Placeholder: Niño excluido -->
+                    <img src="https://placehold.co/600x400/244b5a/ffffff?text=Situaci%C3%B3n+de+Exclusi%C3%B3n" alt="Niño sintiéndose excluido en el recreo">
+                </div>
+                <div>
+                    <div style="background-color: white; padding: 30px; border-radius: 15px; border-left: 6px solid var(--accent-red);">
+                        <p><i class="fa-regular fa-comments" style="color: var(--primary-orange); margin-right: 10px;"></i> <strong>Reflexiona:</strong></p>
+                        <p>Imagina que quieres jugar y un grupo te dice: "Tú no puedes jugar porque eres diferente".</p>
+                        <ul style="list-style: none; padding-left: 0;">
+                            <li><i class="fa-solid fa-circle-question" style="color: var(--primary-blue);"></i> ¿Cómo te sentirías?</li>
+                            <li><i class="fa-solid fa-circle-question" style="color: var(--primary-blue);"></i> ¿Crees que eso es justo?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-counter">3 / 12</div>
+    </div>
+
+    <!-- DIAPOSITIVA 4: Palabras Clave -->
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">Palabras Clave</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile" style="background-color: #fff8e1;">
+                    <div class="icon" style="color: var(--primary-orange);"><i class="fa-solid fa-ban"></i></div>
+                    <h3>Exclusión</h3>
+                    <p>Dejar a alguien fuera de un grupo o actividad a propósito.</p>
+                </div>
+                <div class="tile" style="background-color: #e3f2fd;">
+                    <div class="icon" style="color: var(--primary-blue);"><i class="fa-solid fa-eye-slash"></i></div>
+                    <h3>Prejuicio</h3>
+                    <p>Juzgar a una persona sin conocerla realmente, solo por su apariencia.</p>
+                </div>
+                <div class="tile" style="background-color: #e8f5e9;">
+                    <div class="icon" style="color: #2e7d32;"><i class="fa-solid fa-heart"></i></div>
+                    <h3>Empatía</h3>
+                    <p>La capacidad de ponerse en el lugar del otro y entender sus sentimientos.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-counter">4 / 12</div>
+    </div>
+
+    <!-- DIAPOSITIVA 5: Contenido Principal -->
+    <div class="slide-container bleed-image-layout" id="slide5">
+        <div class="content-container">
+            <h2 class="slide-title">¿Qué es la Discriminación?</h2>
+            <div style="font-size: 20px;">
+                <p>La discriminación ocurre cuando tratamos a una persona o grupo de manera <strong>injusta o inferior</strong> debido a características como su color de piel, su origen, su religión, su género o sus capacidades.</p>
+                <br>
+                <p>Es lo contrario a la igualdad. Discriminar lastima los sentimientos de las personas y daña nuestra comunidad escolar.</p>
+                <br>
+                <div style="background-color: var(--bg-light-blue); padding: 15px; border-radius: 8px;">
+                    <p style="margin:0; font-size: 18px;"><i class="fa-solid fa-star" style="color: var(--primary-yellow);"></i> <strong>Recuerda:</strong> Todos tenemos los mismos derechos y merecemos respeto.</p>
+                </div>
+            </div>
+        </div>
+        <div class="image-container">
+             <!-- Imagen Placeholder: Diversidad -->
+            <img class="bleed-image-side" src="https://placehold.co/800x1200/993921/ffffff?text=Diversidad+y+Respeto" alt="Ilustración de tipos de diversidad y respeto">
+        </div>
+        <div class="slide-counter" style="right: auto; left: 30px; bottom: 30px; background: rgba(255,255,255,0.8); padding: 5px 10px; border-radius: 5px;">5 / 12</div>
+    </div>
+
+    <!-- DIAPOSITIVA 6: Tipos de Discriminación -->
+    <div class="slide-container" id="slide6">
+        <h2 class="slide-title">Tipos Comunes de Discriminación</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-wheelchair"></i></div>
+                    <h3>Capacidades</h3>
+                    <p>Tratar mal a alguien porque tiene una discapacidad o aprende de forma diferente.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-venus-mars"></i></div>
+                    <h3>Género</h3>
+                    <p>Pensar que hay juegos o actividades solo para niños o solo para niñas.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-earth-americas"></i></div>
+                    <h3>Origen</h3>
+                    <p>Rechazar a alguien por el país del que viene, su idioma o su cultura.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-laptop"></i></div>
+                    <h3>Ciberacoso</h3>
+                    <p>Excluir a compañeros de chats o grupos online también es discriminar.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-counter">6 / 12</div>
+    </div>
+
+    <!-- DIAPOSITIVA 7: Exploración Visual -->
+    <div class="slide-container" id="slide7">
+        <h2 class="slide-title">Exploración: El Aula Virtual</h2>
+        <div class="two-column">
+            <div class="image-wrapper contain-img">
+                 <!-- Imagen Placeholder: Clase Online -->
+                <img src="https://placehold.co/600x400/db6015/ffffff?text=Aula+Virtual" alt="Clase online con niños">
+            </div>
+            <div>
+                <h3>Observa la imagen</h3>
+                <p>En nuestro colegio online, también debemos cuidarnos. Haz clic en las situaciones que crees que ayudan a la convivencia:</p>
+                
+                <div class="activity-btn" onclick="toggleExplore(this, true)">
+                    <i class="fa-regular fa-square"></i> Escuchar cuando un compañero opina
+                </div>
+                <div class="activity-btn" onclick="toggleExplore(this, false)">
+                    <i class="fa-regular fa-square"></i> Ignorar los mensajes de alguien nuevo
+                </div>
+                <div class="activity-btn" onclick="toggleExplore(this, true)">
+                    <i class="fa-regular fa-square"></i> Usar emojis amables en el chat
+                </div>
+                
+                <p id="explore-feedback" style="margin-top: 20px; font-style: italic; color: var(--primary-orange); min-height: 30px;"></p>
+            </div>
+        </div>
+        <div class="slide-counter">7 / 12</div>
+    </div>
+
+    <!-- DIAPOSITIVA 8: Actividad de Comprensión -->
+    <div class="slide-container" id="slide8">
+        <h2 class="slide-title">Ponte a Prueba</h2>
+        <div class="two-column">
+            <div>
+                <div style="background-color: var(--white); padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--primary-blue);">Situación:</h3>
+                    <p>Llega un compañero nuevo de otro país a la clase virtual. Algunos estudiantes crean un chat privado para burlarse de su acento.</p>
+                    <p><strong>¿Qué tipo de comportamiento es este?</strong></p>
+                </div>
+            </div>
+            <div>
+                <div class="activity-btn" onclick="checkQuiz(this, false, 'quiz1-fb', 'Incorrecto. La empatía es entender al otro, aquí se están burlando.')">
+                    A) Empatía
+                </div>
+                <div class="activity-btn" onclick="checkQuiz(this, true, 'quiz1-fb', '¡Correcto! Están excluyendo y juzgando a alguien por su origen.')">
+                    B) Discriminación y Prejuicio
+                </div>
+                <div class="activity-btn" onclick="checkQuiz(this, false, 'quiz1-fb', 'Incorrecto. La justicia busca tratar a todos por igual.')">
+                    C) Justicia
+                </div>
+                
+                <div id="quiz1-fb" class="feedback-box"></div>
+                <button onclick="resetQuiz('quiz1-fb')" style="margin-top: 10px; background: none; border: none; color: var(--primary-blue); text-decoration: underline; cursor: pointer;">Intentar de nuevo</button>
+            </div>
+        </div>
+        <div class="slide-counter">8 / 12</div>
+    </div>
+
+    <!-- DIAPOSITIVA 9: Juego Educativo -->
+    <div class="slide-container" id="slide9">
+        <h2 class="slide-title">Juego: ¿Incluye o Excluye?</h2>
+        <p style="text-align: center;">Lee la frase y decide si es una acción que <strong>INCLUYE</strong> (bien) o <strong>EXCLUYE</strong> (mal).</p>
+        
+        <div class="tiled-content" style="flex-wrap: wrap;">
+            <!-- Ítem 1 -->
+            <div class="tile" style="flex: 1 1 40%;">
+                <p>"No puedes estar en nuestro equipo porque eres muy bajo."</p>
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                    <button class="activity-btn" style="width: auto;" onclick="checkGame(this, false, 'g1')">Incluye</button>
+                    <button class="activity-btn" style="width: auto;" onclick="checkGame(this, true, 'g1')">Excluye</button>
+                </div>
+                <div id="g1" class="feedback-box"></div>
+            </div>
+
+            <!-- Ítem 2 -->
+            <div class="tile" style="flex: 1 1 40%;">
+                <p>"¡Ven, te explicamos cómo se juega!"</p>
+                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                    <button class="activity-btn" style="width: auto;" onclick="checkGame(this, true, 'g2')">Incluye</button>
+                    <button class="activity-btn" style="width: auto;" onclick="checkGame(this, false, 'g2')">Excluye</button>
+                </div>
+                <div id="g2" class="feedback-box"></div>
+            </div>
+        </div>
+        <div class="slide-counter">9 / 12</div>
+    </div>
+
+    <!-- DIAPOSITIVA 10: Aplicación Práctica -->
+    <div class="slide-container" id="slide10">
+        <h2 class="slide-title">¡Tú puedes hacer el cambio!</h2>
+        <div class="two-column">
+             <div class="image-wrapper contain-img">
+                 <!-- Imagen Placeholder: Colaboración -->
+                <img src="https://placehold.co/600x400/244b5a/ffffff?text=Trabajo+en+Equipo" alt="Niños colaborando en proyecto">
+            </div>
+            <div>
+                <h3>¿Qué harías tú?</h3>
+                <p>Si ves que alguien está solo en el recreo o en una actividad online, puedes:</p>
+                <ul style="list-style: none;">
+                    <li><i class="fa-solid fa-check" style="color: green;"></i> Saludarlo amablemente.</li>
+                    <li><i class="fa-solid fa-check" style="color: green;"></i> Invitarlo a tu grupo.</li>
+                    <li><i class="fa-solid fa-check" style="color: green;"></i> Preguntarle qué le gusta hacer.</li>
+                </ul>
+                <div style="background-color: var(--primary-yellow); color: var(--primary-blue); padding: 15px; border-radius: 10px; margin-top: 20px; text-align: center; font-weight: bold;">
+                    ¡Pequeñas acciones hacen grandes diferencias!
+                </div>
+            </div>
+        </div>
+        <div class="slide-counter">10 / 12</div>
+    </div>
+
+    <!-- DIAPOSITIVA 11: Repaso Final -->
+    <div class="slide-container" id="slide11">
+        <h2 class="slide-title">Repaso de la Lección</h2>
+        <div class="tiled-content">
+            <div class="tile">
+                <h3>1. Discriminación</h3>
+                <p>Es tratar injustamente a alguien por ser diferente.</p>
+            </div>
+            <div class="tile">
+                <h3>2. Consecuencias</h3>
+                <p>Causa tristeza y daña la convivencia en la escuela.</p>
+            </div>
+            <div class="tile">
+                <h3>3. Solución</h3>
+                <p>Practicar la empatía, el respeto y la inclusión.</p>
+            </div>
+        </div>
+        <div class="slide-counter">11 / 12</div>
+    </div>
+
+    <!-- DIAPOSITIVA 12: Cierre -->
+    <div class="slide-container" id="slide12">
+        <div class="content-area" style="text-align: center;">
+            <div style="font-size: 80px; color: var(--primary-yellow); margin-bottom: 20px;">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <h1>¡Excelente trabajo!</h1>
+            <p>Has completado la lección sobre Discriminación.</p>
+            <p>Recuerda: <strong>En Escolaris, todos somos importantes.</strong></p>
+            
+            <div class="reflection-card" style="margin-top: 40px;">
+                <h3>Metacognición:</h3>
+                <p>¿Qué fue lo más importante que aprendiste hoy?</p>
+                <p style="font-size: 16px; color: #666;">(Comenta esto con tu profesor o padres)</p>
+            </div>
+        </div>
+        <div class="slide-counter">12 / 12</div>
+    </div>
+
+</div>
+
+<!-- SCRIPT LÓGICO DE LA PRESENTACIÓN -->
+<script>
+    let currentSlide = 1;
+    const totalSlides = 12;
+
+    function showSlide(n) {
+        // Chequeo de límites
+        if (n > totalSlides) return; 
+        if (n < 1) return;
+
+        // 1. Ocultar TODAS las diapositivas primero
+        const slides = document.querySelectorAll('.slide-container');
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+            slide.style.display = 'none'; // Forzar ocultado
+        });
+
+        // 2. Mostrar SOLO la diapositiva actual
+        const activeSlide = document.getElementById('slide' + n);
+        if (activeSlide) {
+            activeSlide.style.display = 'flex'; // Mostrar como flex
+            // Forzar repintado para asegurar animación
+            void activeSlide.offsetWidth; 
+            activeSlide.classList.add('active');
+        }
+        
+        currentSlide = n;
+
+        // 3. Gestionar visibilidad de flechas
+        const navPrev = document.querySelector('.nav-prev');
+        const navNext = document.querySelector('.nav-next');
+
+        if (navPrev) navPrev.style.display = (n === 1) ? 'none' : 'flex';
+        if (navNext) navNext.style.display = (n === totalSlides) ? 'none' : 'flex';
+    }
+
+    function changeSlide(n) {
+        showSlide(currentSlide + n);
+    }
+
+    // Inicialización segura cuando el DOM está listo
+    document.addEventListener('DOMContentLoaded', () => {
+        showSlide(1);
+    });
+    // Fallback por si DOMContentLoaded ya pasó
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        showSlide(1);
+    }
+
+    // --- Lógica Interactiva (Exploración, Quiz, Juego) ---
+    
+    // Slide 7: Exploración
+    function toggleExplore(btn, isGood) {
+        const icon = btn.querySelector('i');
+        const feedback = document.getElementById('explore-feedback');
+        
+        if (isGood) {
+            icon.className = 'fa-solid fa-check-square';
+            btn.style.backgroundColor = '#d4edda';
+            feedback.innerText = "¡Excelente! Esa acción ayuda a que todos se sientan bien.";
+        } else {
+            icon.className = 'fa-solid fa-xmark';
+            btn.style.backgroundColor = '#f8d7da';
+            feedback.innerText = "Mmm... ignorar a alguien no ayuda a la convivencia. Intenta otra opción.";
+        }
+    }
+
+    // Slide 8: Cuestionario
+    function checkQuiz(btn, isCorrect, feedbackId, msg) {
+        const fbBox = document.getElementById(feedbackId);
+        fbBox.style.display = 'block';
+        fbBox.innerText = msg;
+        
+        if (isCorrect) {
+            fbBox.className = 'feedback-box feedback-correct';
+        } else {
+            fbBox.className = 'feedback-box feedback-wrong';
+        }
+    }
+
+    function resetQuiz(feedbackId) {
+        document.getElementById(feedbackId).style.display = 'none';
+    }
+
+    // Slide 9: Juego
+    function checkGame(btn, isCorrect, feedbackId) {
+        const fbBox = document.getElementById(feedbackId);
+        fbBox.style.display = 'block';
+        
+        if (isCorrect) {
+            fbBox.innerText = "¡Muy bien! Identificaste correctamente la situación.";
+            fbBox.className = 'feedback-box feedback-correct';
+        } else {
+            fbBox.innerText = "Ups, inténtalo de nuevo. Piensa si esto hace sentir bien o mal a la persona.";
+            fbBox.className = 'feedback-box feedback-wrong';
+        }
+    }
+</script>
+
+</body>
+</html>
